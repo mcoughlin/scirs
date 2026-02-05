@@ -204,12 +204,12 @@ pub trait Optimizer<F: Float> {
 ///             .extend(&new_params)
 ///             .run()
 ///             .into_iter()
-///             .map(|r| r.unwrap())
+///             .map(|r| r.expect("Evaluation failed"))
 ///             .collect();
 ///
 ///         // Update parameter arrays in environment
 ///         for (param, value) in params.iter().zip(new_values) {
-///             ctx.env().set_array_by_id(param.get_variable_id().unwrap(), value);
+///             ctx.env().set_array_by_id(param.get_variable_id().expect("Variable ID not found"), value);
 ///         }
 ///     });
 /// }

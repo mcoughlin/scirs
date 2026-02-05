@@ -311,9 +311,10 @@ pub mod activations_minimal;
 pub mod autograd;
 pub mod error;
 // pub mod gpu; // Disabled in minimal version - has syntax errors
-// pub mod linalg; // Disabled - has syntax errors in attention.rs
 pub mod layers;
+pub mod linalg; // Re-enabled - fixing errors
 pub mod losses;
+pub mod tensor_ops;
 pub mod training;
 pub mod utils;
 

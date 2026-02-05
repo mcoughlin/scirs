@@ -67,7 +67,7 @@ use crate::{Context, Float, VariableEnvironment};
 ///
 ///     // Evaluate updates
 ///     let results = ctx.evaluator().extend(&update_tensors).run();
-///     let values: Vec<_> = results.into_iter().map(|r| r.unwrap()).collect();
+///     let values: Vec<_> = results.into_iter().map(|r| r.expect("Evaluation failed")).collect();
 ///
 ///     // Apply updates manually
 ///     Adam::apply_update_tensors(&[w_tensor], &values, ctx.env());
