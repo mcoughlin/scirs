@@ -1,11 +1,14 @@
+#![allow(clippy::unwrap_used)]
+
 //! SIMD Correlation Benchmark
 //!
 //! Benchmarks the performance improvements from SIMD-accelerated correlation
 //! calculations for various array sizes.
 
-use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion};
+use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
 use scirs2_core::ndarray::Array1;
 use scirs2_stats::pearson_r;
+use std::hint::black_box;
 
 fn bench_pearson_correlation(c: &mut Criterion) {
     let mut group = c.benchmark_group("pearson_correlation");

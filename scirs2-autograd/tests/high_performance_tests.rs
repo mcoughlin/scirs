@@ -200,7 +200,7 @@ fn test_parallel_vs_sequential_correctness() {
     let x3 = create_test_tensor(&env, &[8], 4.0);
     let x4 = create_test_tensor(&env, &[8], 5.0);
 
-    let outputs = vec![&x1, &x2, &x3, &x4];
+    let outputs = [&x1, &x2, &x3, &x4];
     let inputs = vec![x1.id, x2.id, x3.id, x4.id];
 
     let result = parallel_gradient_computation(&outputs[..], &inputs, &env);
@@ -225,7 +225,7 @@ fn test_parallel_scaling_2_outputs() {
     let x1 = create_test_tensor(&env, &[16], 1.0);
     let x2 = create_test_tensor(&env, &[16], 2.0);
 
-    let outputs = vec![&x1, &x2];
+    let outputs = [&x1, &x2];
     let inputs = vec![x1.id, x2.id];
 
     let result = parallel_gradient_computation(&outputs[..], &inputs, &env);
@@ -290,7 +290,7 @@ fn test_parallel_load_balancing() {
     let x3 = create_test_tensor(&env, &[32], 3.0);
     let x4 = create_test_tensor(&env, &[64], 4.0);
 
-    let outputs = vec![&x1, &x2, &x3, &x4];
+    let outputs = [&x1, &x2, &x3, &x4];
     let inputs = vec![x1.id, x2.id, x3.id, x4.id];
 
     let result = parallel_gradient_computation(&outputs[..], &inputs, &env);
@@ -343,7 +343,7 @@ fn test_parallel_mixed_sizes() {
     let x3 = create_test_tensor(&env, &[16], 3.0);
     let x4 = create_test_tensor(&env, &[256], 4.0);
 
-    let outputs = vec![&x1, &x2, &x3, &x4];
+    let outputs = [&x1, &x2, &x3, &x4];
     let inputs = vec![x1.id, x2.id, x3.id, x4.id];
 
     let result = parallel_gradient_computation(&outputs[..], &inputs, &env);
@@ -359,7 +359,7 @@ fn test_parallel_error_propagation() {
     let x2 = create_test_tensor(&env, &[8], 2.0);
     let x3 = create_test_tensor(&env, &[8], 3.0);
 
-    let outputs = vec![&x1, &x2];
+    let outputs = [&x1, &x2];
     // Use a valid but unrelated input ID
     let inputs = vec![x3.id]; // x3 is not in outputs, may cause issues
 

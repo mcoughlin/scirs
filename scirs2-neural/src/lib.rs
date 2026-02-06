@@ -1,3 +1,4 @@
+#![allow(rustdoc::broken_intra_doc_links)]
 //! # SciRS2 Neural Networks
 //!
 //! **scirs2-neural** provides PyTorch-style neural network building blocks for Rust,

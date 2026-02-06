@@ -229,7 +229,7 @@ fn memory_efficient_ops_benchmark(c: &mut Criterion) {
                 let w = ctx.placeholder("w", &[150, 150]);
 
                 // Sparse-like computation
-                let mask = T::greater(x, &T::scalar(0.0, ctx));
+                let mask = T::greater(x, T::scalar(0.0, ctx));
                 let y = T::matmul(x, w);
                 let z = y * mask;
 
