@@ -5,7 +5,7 @@
 
 SciRS2 is a comprehensive scientific computing and AI/ML infrastructure in **Pure Rust**, providing SciPy-compatible APIs while leveraging Rust's performance, safety, and concurrency features. Unlike traditional scientific libraries, SciRS2 is **100% Pure Rust by default** with no C/C++/Fortran dependencies required, making installation effortless and ensuring cross-platform compatibility. The project aims to provide a complete ecosystem for scientific computing, data analysis, and machine learning in Rust.
 
-## 🎉 Release Status: v0.1.2 - Performance & Pure Rust Release
+## 🎉 Release Status: v0.1.4 - Performance & Pure Rust Release
 
 **Latest Stable Release** - Enhanced Performance & 100% Pure Rust! 🚀
 
@@ -331,7 +331,7 @@ SciRS2 leverages the Rust ecosystem:
 - `image`: Image processing utilities
 - `petgraph`: Graph algorithms and data structures
 
-## What's New in v0.1.1 (Released December 30, 2025)
+## What's New in v0.1.4 (Released December 30, 2025)
 
 ### API Simplification & Quality Improvements
 
@@ -353,7 +353,7 @@ SciRS2 leverages the Rust ecosystem:
 
 ---
 
-## What's New in v0.1.0 (Released December 29, 2025)
+## What's New in v0.1.4 (Released December 29, 2025)
 
 ### Major Enhancements
 
@@ -390,7 +390,7 @@ Final validation for stable release:
 
 ### System Dependencies
 
-**v0.1.0+ uses Pure Rust dependencies only - No system libraries required!** 🎉
+**v0.1.4+ uses Pure Rust dependencies only - No system libraries required!** 🎉
 
 SciRS2 is **100% Pure Rust** with OxiBLAS (Pure Rust BLAS/LAPACK implementation). You don't need to install:
 - ❌ OpenBLAS
@@ -405,8 +405,8 @@ SciRS2 is **100% Pure Rust** with OxiBLAS (Pure Rust BLAS/LAPACK implementation)
 cargo build --release
 ```
 
-#### Legacy Note (Pre-v0.1.0)
-Versions before v0.1.0 required system BLAS/LAPACK libraries. These are **no longer needed** as of v0.1.0.
+#### Legacy Note (Pre-v0.1.4)
+Versions before v0.1.4 required system BLAS/LAPACK libraries. These are **no longer needed** as of v0.1.4.
 
 ### Cargo Installation
 
@@ -415,7 +415,7 @@ SciRS2 and all its modules are available on [crates.io](https://crates.io/crates
 ```toml
 # Add the main integration crate for all functionality
 [dependencies]
-scirs2 = "0.1.2"
+scirs2 = "0.1.4"
 ```
 
 Or include only the specific modules you need:
@@ -423,16 +423,16 @@ Or include only the specific modules you need:
 ```toml
 [dependencies]
 # Core utilities
-scirs2-core = "0.1.2"
+scirs2-core = "0.1.4"
 
 # Scientific computing modules
-scirs2-linalg = "0.1.2"
-scirs2-stats = "0.1.2"
-scirs2-optimize = "0.1.2"
+scirs2-linalg = "0.1.4"
+scirs2-stats = "0.1.4"
+scirs2-optimize = "0.1.4"
 
 # AI/ML modules
-scirs2-neural = "0.1.2"
-scirs2-autograd = "0.1.2"
+scirs2-neural = "0.1.4"
+scirs2-autograd = "0.1.4"
 # Note: For ML optimization algorithms, use the independent OptiRS project
 ```
 
@@ -550,7 +550,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Platform Compatibility
 
-SciRS2 v0.1.0 has been tested on the following platforms:
+SciRS2 v0.1.4 has been tested on the following platforms:
 
 ### ✅ Fully Supported Platforms
 
@@ -597,7 +597,7 @@ cargo install cargo-nextest
 cargo nextest run --nff --all-features
 ```
 
-## Current Status (v0.1.1 - Released December 30, 2025)
+## Current Status (v0.1.4 - Released December 30, 2025)
 
 ### 🎉 Key Features
 
@@ -708,10 +708,10 @@ All SciRS2 modules are available on crates.io. Add the modules you need to your 
 
 ```toml
 [dependencies]
-scirs2 = "0.1.2"  # Core library with all modules
+scirs2 = "0.1.4"  # Core library with all modules
 # Or individual modules:
-scirs2-linalg = "0.1.2"  # Linear algebra
-scirs2-stats = "0.1.2"   # Statistics
+scirs2-linalg = "0.1.4"  # Linear algebra
+scirs2-stats = "0.1.4"   # Statistics
 # ... and more
 ```
 
@@ -774,7 +774,7 @@ This policy ensures ecosystem consistency and enables better optimization across
 
 ## Release Notes
 
-### 🚀 v0.1.1 (December 30, 2025) - API Refinement & Quality Release
+### 🚀 v0.1.4 (December 30, 2025) - API Refinement & Quality Release
 
 This release focuses on API modernization, documentation accuracy, and code quality improvements:
 
@@ -797,7 +797,7 @@ This release focuses on API modernization, documentation accuracy, and code qual
 
 ---
 
-### 🚀 v0.1.0 (December 29, 2025) - Stable Release
+### 🚀 v0.1.4 (December 29, 2025) - Stable Release
 
 This release focuses on documentation excellence, version synchronization, and final preparations for the stable 0.1.0 release:
 
@@ -816,7 +816,7 @@ This release focuses on documentation excellence, version synchronization, and f
 - ✅ **Build System**: Zero warnings, full clippy compliance
 - ✅ **Test Suite**: 11,400+ tests passing across all modules
 - ✅ **Documentation**: All docs.rs builds successful
-- ✅ **Production Ready**: Stable v0.1.0 release
+- ✅ **Production Ready**: Stable v0.1.4 release
 
 **Migration:**
 - No breaking API changes from rc.3
@@ -825,7 +825,7 @@ This release focuses on documentation excellence, version synchronization, and f
 
 ## Known Limitations
 
-This is the stable v0.1.0 release of SciRS2. While the core functionality is stable and well-tested, there are some known limitations:
+This is the stable v0.1.4 release of SciRS2. While the core functionality is stable and well-tested, there are some known limitations:
 
 ### Python Bindings (RESOLVED, maintained in stable)
 
@@ -851,7 +851,7 @@ For details, see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md#python-bindings-nda
 #### Windows Platform
 - **Build Status**: All subcrates build successfully with `cargo build`
 - **Test Status**: All tests pass with OxiBLAS (Pure Rust BLAS/LAPACK)
-- **v0.1.0+ Update**: OpenBLAS/BLAS runtime errors resolved by migration to Pure Rust OxiBLAS
+- **v0.1.4+ Update**: OpenBLAS/BLAS runtime errors resolved by migration to Pure Rust OxiBLAS
 
 ### SciRS2 POLICY Implementation Status
 - **Policy Established**: Complete SciRS2 POLICY framework with layered abstraction architecture
