@@ -162,8 +162,7 @@ impl NumaTopology {
             let filename = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
 
             // Check if this is a node directory (e.g., node0, node1)
-            if filename.starts_with("node") {
-                let node_id_str = &filename[4..];
+            if let Some(node_id_str) = filename.strip_prefix("node") {
                 if let Ok(node_id) = node_id_str.parse::<usize>() {
                     // Read CPU list
                     let cpulist_path = path.join("cpulist");

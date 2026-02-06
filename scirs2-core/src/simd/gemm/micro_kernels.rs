@@ -109,7 +109,7 @@ unsafe fn avx512_micro_kernel_f32_8x16(
         let b_vec = _mm512_loadu_ps(b_packed.add(p * 16));
 
         // Broadcast each element of A column and FMA with B
-        let a0 = _mm512_set1_ps(*a.add(0 * kc + p));
+        let a0 = _mm512_set1_ps(*a.add(p));
         let a1 = _mm512_set1_ps(*a.add(1 * kc + p));
         let a2 = _mm512_set1_ps(*a.add(2 * kc + p));
         let a3 = _mm512_set1_ps(*a.add(3 * kc + p));
@@ -211,7 +211,7 @@ unsafe fn avx2_micro_kernel_f32_8x8(
         let b_vec = _mm256_loadu_ps(b_packed.add(p * 8));
 
         // Broadcast each element of A column and FMA with B
-        let a0 = _mm256_set1_ps(*a.add(0 * kc + p));
+        let a0 = _mm256_set1_ps(*a.add(p));
         let a1 = _mm256_set1_ps(*a.add(1 * kc + p));
         let a2 = _mm256_set1_ps(*a.add(2 * kc + p));
         let a3 = _mm256_set1_ps(*a.add(3 * kc + p));
@@ -294,7 +294,7 @@ unsafe fn sse_micro_kernel_f32_4x4(
     for p in 0..kc {
         let b_vec = _mm_loadu_ps(b_packed.add(p * 4));
 
-        let a0 = _mm_set1_ps(*a.add(0 * kc + p));
+        let a0 = _mm_set1_ps(*a.add(p));
         let a1 = _mm_set1_ps(*a.add(1 * kc + p));
         let a2 = _mm_set1_ps(*a.add(2 * kc + p));
         let a3 = _mm_set1_ps(*a.add(3 * kc + p));

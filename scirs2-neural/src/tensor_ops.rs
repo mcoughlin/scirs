@@ -61,7 +61,7 @@ pub fn dropout<F: Float + Debug + ScalarOperand + NumAssign>(
         return Ok(input.clone());
     }
 
-    if rate < 0.0 || rate >= 1.0 {
+    if !(0.0..1.0).contains(&rate) {
         return Err(NeuralError::InvalidArgument(format!(
             "Dropout rate must be in [0, 1), got {}",
             rate
@@ -90,7 +90,7 @@ pub fn dropout<F: Float + Debug + ScalarOperand + NumAssign>(
         if random_val < rate_f {
             *elem = F::zero();
         } else {
-            *elem = *elem * scale;
+            *elem *= scale;
         }
     }
 
@@ -129,9 +129,9 @@ pub fn global_avg_pool<F: Float + Debug + ScalarOperand + NumAssign>(
             let mut sum = F::zero();
             for h in 0..height {
                 for w in 0..width {
-                    let idx = vec![b, c, h, w];
+                    let idx = [b, c, h, w];
                     if let Some(&val) = input.get(&idx[..]) {
-                        sum = sum + val;
+                        sum += val;
                     }
                 }
             }

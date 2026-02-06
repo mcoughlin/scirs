@@ -104,7 +104,7 @@ impl<T: GpuDataType> GradientCheckpointManager<T> {
             RecomputationPolicy::Selective { cost_threshold } => {
                 recomputation_cost >= cost_threshold
             }
-            RecomputationPolicy::EveryN { n } => layer_id % n == 0,
+            RecomputationPolicy::EveryN { n } => layer_id.is_multiple_of(n),
         };
 
         if !should_checkpoint {

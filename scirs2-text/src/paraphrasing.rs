@@ -280,7 +280,7 @@ impl Paraphraser {
     fn match_case(&self, original: &str, replacement: &str) -> String {
         if original.chars().all(|c| c.is_uppercase()) {
             replacement.to_uppercase()
-        } else if original.chars().next().map_or(false, |c| c.is_uppercase()) {
+        } else if original.chars().next().is_some_and(|c| c.is_uppercase()) {
             let mut chars = replacement.chars();
             match chars.next() {
                 None => String::new(),
@@ -680,6 +680,42 @@ impl Paraphraser {
                 "filthy".to_string(),
                 "grimy".to_string(),
                 "soiled".to_string(),
+            ],
+        );
+        map.insert(
+            "quick".to_string(),
+            vec!["fast".to_string(), "rapid".to_string(), "swift".to_string()],
+        );
+        map.insert(
+            "lazy".to_string(),
+            vec![
+                "idle".to_string(),
+                "sluggish".to_string(),
+                "lethargic".to_string(),
+            ],
+        );
+        map.insert(
+            "jumps".to_string(),
+            vec![
+                "leaps".to_string(),
+                "hops".to_string(),
+                "bounds".to_string(),
+            ],
+        );
+        map.insert(
+            "brown".to_string(),
+            vec![
+                "tan".to_string(),
+                "chestnut".to_string(),
+                "tawny".to_string(),
+            ],
+        );
+        map.insert(
+            "over".to_string(),
+            vec![
+                "above".to_string(),
+                "across".to_string(),
+                "past".to_string(),
             ],
         );
 
