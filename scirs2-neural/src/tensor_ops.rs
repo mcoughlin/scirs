@@ -84,7 +84,7 @@ pub fn dropout<F: Float + Debug + ScalarOperand + NumAssign>(
 
     // Apply dropout mask
     for elem in output.iter_mut() {
-        let random_val = F::from(rng.gen::<f32>()).ok_or_else(|| {
+        let random_val = F::from(rng.random::<f32>()).ok_or_else(|| {
             NeuralError::InvalidArgument("Failed to convert random value".to_string())
         })?;
         if random_val < rate_f {

@@ -8,6 +8,11 @@ use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+/// Default timestamp for deserialization
+fn default_instant() -> Instant {
+    Instant::now()
+}
+
 /// Performance metrics for a chunking operation
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PerformanceMetrics {
@@ -27,6 +32,7 @@ pub struct PerformanceMetrics {
     pub memory_usage: u64,
 
     /// Timestamp when metric was recorded
+    #[serde(skip, default = "default_instant")]
     pub timestamp: Instant,
 }
 

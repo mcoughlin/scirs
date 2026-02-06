@@ -55,7 +55,6 @@ pub struct ActivationCheckpoint {
 
 /// Gradient checkpoint manager (GPU feature required)
 #[cfg(feature = "gpu")]
-#[derive(Debug)]
 pub struct GradientCheckpointManager<T: GpuDataType> {
     /// Checkpointed activations (layer_id -> buffer)
     checkpoints: Arc<Mutex<HashMap<usize, GpuBuffer<T>>>>,
@@ -153,14 +152,14 @@ impl<T: GpuDataType> GradientCheckpointManager<T> {
         Ok(())
     }
 
-    /// Retrieve a checkpointed activation
+    /// Retrieve a checkpointed activation (removes it from the checkpoint manager)
     pub fn get_checkpoint(&self, layer_id: usize) -> Result<Option<GpuBuffer<T>>> {
-        let checkpoints = self
+        let mut checkpoints = self
             .checkpoints
             .lock()
             .map_err(|_| NeuralError::TrainingError("Failed to lock checkpoints".to_string()))?;
 
-        Ok(checkpoints.get(&layer_id).cloned())
+        Ok(checkpoints.remove(&layer_id))
     }
 
     /// Check if a layer has a checkpoint

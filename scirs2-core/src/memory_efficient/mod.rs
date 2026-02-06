@@ -118,7 +118,7 @@ pub use views::{diagonal_view, transpose_view, view_as, view_mut_as, ArrayView, 
 #[cfg(feature = "parallel")]
 pub use work_stealing::{
     create_cpu_intensive_scheduler, create_io_intensive_scheduler, create_work_stealing_scheduler,
-    NumaNode, SchedulerStats, TaskPriority, WorkStealingConfig, WorkStealingConfigBuilder,
+    SchedulerStats, TaskPriority, WorkStealingConfig, WorkStealingConfigBuilder,
     WorkStealingScheduler, WorkStealingTask,
 };
 pub use zero_copy_interface::{
@@ -128,8 +128,8 @@ pub use zero_copy_interface::{
 };
 #[cfg(feature = "parallel")]
 pub use zero_copy_streaming::{
-    create_zero_copy_processor, BufferPool, BufferPoolStats, LockFreeQueue, NumaTopology,
-    ProcessingMode, WorkStealingScheduler as ZeroCopyWorkStealingScheduler,
+    create_zero_copy_processor, BufferPool, BufferPoolStats, LockFreeQueue, ProcessingMode,
+    WorkStealingScheduler as ZeroCopyWorkStealingScheduler,
     WorkStealingTask as ZeroCopyWorkStealingTask, ZeroCopyBuffer, ZeroCopyConfig, ZeroCopyStats,
     ZeroCopyStreamProcessor,
 };
