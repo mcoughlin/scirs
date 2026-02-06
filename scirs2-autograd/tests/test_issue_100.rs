@@ -37,7 +37,7 @@ fn test_issue_100_no_warnings_and_optimizer_works() {
                 false,
             );
             let elbo: Tensor = loglik + logprior + entropy;
-            let loss: Tensor = &elbo * -1.0;
+            let loss: Tensor = elbo * -1.0;
             let grads = grad(&[loss], &[m, log_s]);
 
             let feeder = ag::Feeder::new().push(x, data.view().into_dyn());

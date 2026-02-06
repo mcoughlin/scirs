@@ -1,3 +1,5 @@
+#![allow(clippy::single_match)]
+
 // Edge case tests for NaN and Inf handling - 50+ tests
 // Tests NaN and Inf propagation, detection, and numerical stability
 
@@ -790,17 +792,15 @@ fn test_relu_with_nan_inf() {
         let y = ag::tensor_ops::relu(x);
         let result = y.eval(ctx);
         // ReLU with NaN/Inf may succeed with expected semantics or return error
-        match result {
-            Ok(arr_dyn) => {
-                let arr: Array1<f64> = arr_dyn.into_dimensionality().unwrap();
-                // Check finite values are correct
-                assert_eq!(arr[3], 0.0);
-                assert_eq!(arr[4], 1.0);
-                // NaN/Inf behavior may vary by implementation
-                assert!(arr[1].is_infinite() || arr[1] > 0.0);
-            }
-            Err(_) => {} // Acceptable: error on NaN/Inf input
+        if let Ok(arr_dyn) = result {
+            let arr: Array1<f64> = arr_dyn.into_dimensionality().unwrap();
+            // Check finite values are correct
+            assert_eq!(arr[3], 0.0);
+            assert_eq!(arr[4], 1.0);
+            // NaN/Inf behavior may vary by implementation
+            assert!(arr[1].is_infinite() || arr[1] > 0.0);
         }
+        // Acceptable: error on NaN/Inf input
     });
 }
 

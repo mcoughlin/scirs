@@ -286,7 +286,7 @@ fn memory_usage_comparison_benchmark(c: &mut Criterion) {
                 let w = ctx.placeholder("w", &[size as isize, size as isize]);
 
                 // Simulate sparse gradient with masking
-                let mask = T::greater(x, &T::scalar(0.5, ctx));
+                let mask = T::greater(x, T::scalar(0.5, ctx));
                 let masked_x = x * mask;
                 let y = T::matmul(masked_x, w);
 
@@ -334,7 +334,7 @@ fn gradient_accumulation_benchmark(c: &mut Criterion) {
                         let batch_size = 16;
                         let size = 256;
 
-                        let w = ctx.placeholder("w", &[size as isize, size as isize]);
+                        let w = ctx.placeholder("w", &[size, size]);
                         let mut total_loss = T::scalar(0.0, ctx);
 
                         // Accumulate gradients over multiple steps

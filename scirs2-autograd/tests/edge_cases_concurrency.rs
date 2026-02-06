@@ -1,3 +1,5 @@
+#![allow(clippy::redundant_pattern_matching)]
+
 // Edge case tests for concurrency and thread safety - 30+ tests
 // Tests concurrent tensor evaluation, parallel gradient computation, and thread safety
 //
@@ -352,18 +354,15 @@ fn test_concurrent_eval_stress_test() {
                 let x = ctx.placeholder("x", &[]);
                 let y = x * x + ctx.constant(scirs2_core::ndarray::arr0(1.0f64));
                 let input = scirs2_core::ndarray::arr0(2.0f64);
-                match ctx
+                if let Ok(_) = ctx
                     .evaluator()
                     .push(&y)
                     .feed(x, input.view().into_dyn())
                     .run()[0]
                     .clone()
                 {
-                    Ok(_) => {
-                        let mut count = counter_clone.lock().unwrap();
-                        *count += 1;
-                    }
-                    Err(_) => {}
+                    let mut count = counter_clone.lock().unwrap();
+                    *count += 1;
                 }
             })
         });
@@ -638,21 +637,18 @@ fn test_concurrent_gradient_different_points() {
                 let y = x * x * x;
                 let grads = ag::tensor_ops::grad(&[y], &[x]);
                 let input = scirs2_core::ndarray::arr0(input_val);
-                match ctx
+                if let Ok(result) = ctx
                     .evaluator()
                     .push(&grads[0])
                     .feed(x, input.view().into_dyn())
                     .run()[0]
                     .clone()
                 {
-                    Ok(result) => {
-                        let grad_val = result
-                            .into_dimensionality::<scirs2_core::ndarray::Ix0>()
-                            .unwrap()[()];
-                        let mut res = results_clone.lock().unwrap();
-                        res.push((input_val, grad_val));
-                    }
-                    Err(_) => {}
+                    let grad_val = result
+                        .into_dimensionality::<scirs2_core::ndarray::Ix0>()
+                        .unwrap()[()];
+                    let mut res = results_clone.lock().unwrap();
+                    res.push((input_val, grad_val));
                 }
             })
         });
@@ -690,18 +686,15 @@ fn test_concurrent_gradient_computation_stress() {
                 let y = ag::tensor_ops::reduce_sum(ag::tensor_ops::relu(x * x), &[0], false);
                 let grads = ag::tensor_ops::grad(&[y], &[x]);
                 let input = Array1::from_vec(vec![1.0, 2.0, 3.0, 4.0, 5.0]);
-                match ctx
+                if let Ok(_) = ctx
                     .evaluator()
                     .push(&grads[0])
                     .feed(x, input.view().into_dyn())
                     .run()[0]
                     .clone()
                 {
-                    Ok(_) => {
-                        let mut count = counter_clone.lock().unwrap();
-                        *count += 1;
-                    }
-                    Err(_) => {}
+                    let mut count = counter_clone.lock().unwrap();
+                    *count += 1;
                 }
             })
         });
@@ -991,15 +984,12 @@ fn test_thread_safety_no_data_races() {
             ag::run(|ctx| {
                 let x = ctx.constant(scirs2_core::ndarray::arr0(i as f64));
                 let y = x * x;
-                match y.eval(ctx) {
-                    Ok(result) => {
-                        let val = result
-                            .into_dimensionality::<scirs2_core::ndarray::Ix0>()
-                            .unwrap()[()];
-                        let mut res = results_clone.lock().unwrap();
-                        res.push(val);
-                    }
-                    Err(_) => {}
+                if let Ok(result) = y.eval(ctx) {
+                    let val = result
+                        .into_dimensionality::<scirs2_core::ndarray::Ix0>()
+                        .unwrap()[()];
+                    let mut res = results_clone.lock().unwrap();
+                    res.push(val);
                 }
             })
         });
@@ -1233,18 +1223,15 @@ fn test_thread_safety_stress_many_threads() {
                 let x = ctx.placeholder("x", &[]);
                 let y = x + ctx.constant(scirs2_core::ndarray::arr0(1.0f64));
                 let input = scirs2_core::ndarray::arr0(5.0f64);
-                match ctx
+                if let Ok(_) = ctx
                     .evaluator()
                     .push(&y)
                     .feed(x, input.view().into_dyn())
                     .run()[0]
                     .clone()
                 {
-                    Ok(_) => {
-                        let mut count = counter_clone.lock().unwrap();
-                        *count += 1;
-                    }
-                    Err(_) => {}
+                    let mut count = counter_clone.lock().unwrap();
+                    *count += 1;
                 }
             })
         });

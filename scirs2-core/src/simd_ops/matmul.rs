@@ -48,7 +48,7 @@ use crate::simd::gemm::{blocked_gemm_f32, should_use_blocked, MatMulConfig};
 ///
 /// # Returns
 ///
-/// Dot product: sum(a[i] * b[i])
+/// Dot product: sum(a\[i\] * b\[i\])
 ///
 /// # Panics
 ///
@@ -98,7 +98,7 @@ pub fn simd_dot_product_f32(a: &[f32], b: &[f32]) -> f32 {
 ///
 /// # Returns
 ///
-/// Dot product: sum(a[i] * b[i])
+/// Dot product: sum(a\[i\] * b\[i\])
 ///
 /// # Panics
 ///
@@ -481,7 +481,7 @@ mod tests {
         // 3*A*B = [[57, 66], [129, 150]]
         // 2*C + 3*A*B = [[2,2],[2,2]] + [[57,66],[129,150]] = [[59,68],[131,152]]
 
-        let expected = vec![59.0, 68.0, 131.0, 152.0];
+        let expected = [59.0, 68.0, 131.0, 152.0];
         for i in 0..4 {
             assert!(
                 (c[i] - expected[i]).abs() < 1e-4,

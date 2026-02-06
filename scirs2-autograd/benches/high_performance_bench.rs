@@ -324,7 +324,7 @@ fn direct_parallel_gradient_benchmark(c: &mut Criterion) {
                     .collect();
 
                 let outputs: Vec<_> = vars.iter().collect();
-                let inputs: Vec<_> = vars.iter().map(|v| v.id()).collect();
+                let inputs: Vec<_> = vars.iter().map(|v| v.id).collect();
 
                 b.iter(|| {
                     let result = parallel_gradient_computation(
@@ -353,7 +353,7 @@ fn direct_ultra_backward_benchmark(c: &mut Criterion) {
             .collect();
 
         let outputs: Vec<_> = vars.iter().collect();
-        let inputs: Vec<_> = vars.iter().map(|v| v.id()).collect();
+        let inputs: Vec<_> = vars.iter().map(|v| v.id).collect();
 
         b.iter(|| {
             let result =

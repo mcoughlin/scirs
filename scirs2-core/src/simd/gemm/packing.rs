@@ -22,8 +22,8 @@ use super::config::MatMulConfig;
 ///
 /// # Layout
 ///
-/// Original B (row-major): B[k][j] at b.add(k * ldb + j)
-/// Packed B: B[p][j] at buffer.add(p * NR + j) for p in 0..KC, j in 0..NR
+/// Original B (row-major): B\[k\]\[j\] at b.add(k * ldb + j)
+/// Packed B: B\[p\]\[j\] at buffer.add(p * NR + j) for p in 0..KC, j in 0..NR
 ///
 /// This layout ensures:
 /// - Each column of NR elements is contiguous (one SIMD load)
@@ -79,8 +79,8 @@ pub unsafe fn pack_b_f64(kc: usize, nr: usize, b: *const f64, ldb: usize, buffer
 ///
 /// # Layout
 ///
-/// Original A (row-major): A[i][k] at a.add(i * lda + k)
-/// Packed A: A[i][k] at buffer.add(i * KC + k) for i in 0..MR, k in 0..KC
+/// Original A (row-major): A\[i\]\[k\] at a.add(i * lda + k)
+/// Packed A: A\[i\]\[k\] at buffer.add(i * KC + k) for i in 0..MR, k in 0..KC
 ///
 /// # Arguments
 ///

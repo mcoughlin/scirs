@@ -1,7 +1,7 @@
 # SciRS2 - Scientific Computing and AI in Rust
 
 [![crates.io](https://img.shields.io/crates/v/scirs2.svg)](https://crates.io/crates/scirs2)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 SciRS2 is a comprehensive scientific computing and AI/ML infrastructure in **Pure Rust**, providing SciPy-compatible APIs while leveraging Rust's performance, safety, and concurrency features. Unlike traditional scientific libraries, SciRS2 is **100% Pure Rust by default** with no C/C++/Fortran dependencies required, making installation effortless and ensuring cross-platform compatibility. The project aims to provide a complete ecosystem for scientific computing, data analysis, and machine learning in Rust.
 
@@ -901,12 +901,7 @@ See our [TODO.md](TODO.md) for specific tasks and project roadmap.
 
 ## License
 
-This project is dual-licensed under:
-
-- [MIT License](LICENSE-MIT)
-- [Apache License Version 2.0](LICENSE-APACHE)
-
-You can choose to use either license.
+Licensed under the [Apache License Version 2.0](LICENSE).
 
 ## Acknowledgments
 

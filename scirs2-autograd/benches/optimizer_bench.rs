@@ -232,7 +232,7 @@ fn optimizer_gradient_clipping_benchmark(c: &mut Criterion) {
                 let grad_norm = T::sqrt(T::reduce_sum(grads * grads, &[0], false));
 
                 // Scale factor
-                let scale = T::minimum(max_norm / grad_norm, &T::scalar(1.0, ctx));
+                let scale = T::minimum(max_norm / grad_norm, T::scalar(1.0, ctx));
 
                 // Clipped grads
                 let grads_clipped = grads * scale;

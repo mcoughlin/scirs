@@ -3,10 +3,11 @@
 //! Benchmarks the performance of SIMD-accelerated matrix multiplication
 //! comparing naive implementation against blocked GEMM for various matrix sizes.
 
-use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion};
+use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
 use scirs2_core::simd_ops::{
     simd_dot_product_f32, simd_dot_product_f64, simd_matrix_multiply_f32, simd_matrix_multiply_f64,
 };
+use std::hint::black_box;
 
 /// Naive matrix multiplication for baseline comparison
 fn naive_matmul_f64(m: usize, k: usize, n: usize, a: &[f64], b: &[f64], c: &mut [f64]) {

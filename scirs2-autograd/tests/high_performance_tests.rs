@@ -304,7 +304,7 @@ fn test_parallel_small_workload() {
     // Small workload that may use sequential fallback
     let x = create_test_tensor(&env, &[4], 1.0);
 
-    let outputs = vec![&x];
+    let outputs = [&x];
     let inputs = vec![x.id];
 
     let result = parallel_gradient_computation(&outputs[..], &inputs, &env);
@@ -559,7 +559,7 @@ fn test_ultra_fallback_behavior() {
     let x1 = create_test_tensor(&env, &[4], 1.0);
     let x2 = create_test_tensor(&env, &[4], 2.0);
 
-    let outputs = vec![&x1, &x2];
+    let outputs = [&x1, &x2];
     let inputs = vec![x1.id, x2.id];
 
     let result = ultra_backward_pass(&outputs[..], &inputs, &env);
@@ -595,7 +595,7 @@ fn test_ultra_edge_cases() {
 
     // Edge case: single output
     let x = create_test_tensor(&env, &[64], 1.0);
-    let outputs = vec![&x];
+    let outputs = [&x];
     let inputs = vec![x.id];
 
     let result = ultra_backward_pass(&outputs[..], &inputs, &env);

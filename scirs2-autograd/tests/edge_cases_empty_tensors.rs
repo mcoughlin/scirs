@@ -535,7 +535,7 @@ fn test_empty_slice() {
     let result = runs_without_panic(|| {
         ag::run(|ctx| {
             let a = ctx.constant(Array1::<f64>::from_vec(vec![1.0, 2.0, 3.0]));
-            let b = ag::tensor_ops::slice(a, &[0], &[0]);
+            let b = ag::tensor_ops::slice(a, [0], [0]);
             let _result = b.eval(ctx);
         });
     });
