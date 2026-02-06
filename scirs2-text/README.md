@@ -1,7 +1,7 @@
 # scirs2-text
 
 [![crates.io](https://img.shields.io/crates/v/scirs2-text.svg)](https://crates.io/crates/scirs2-text)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)]
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)]
 [![Documentation](https://img.shields.io/docsrs/scirs2-text)](https://docs.rs/scirs2-text)
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]
 [![Tests](https://img.shields.io/badge/tests-160%20passing-brightgreen.svg)]
@@ -352,7 +352,7 @@ let similar = word2vec.most_similar("hello", 5)?;
 
 ## License
 
-This project is dual-licensed under MIT OR Apache-2.0 license.
+Licensed under the Apache License 2.0. See LICENSE for details.
 
 ## Contributing
 

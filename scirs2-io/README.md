@@ -1,7 +1,7 @@
 # SciRS2 IO
 
 [![crates.io](https://img.shields.io/crates/v/scirs2-io.svg)](https://crates.io/crates/scirs2-io)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
 [![Documentation](https://img.shields.io/docsrs/scirs2-io)](https://docs.rs/scirs2-io)
 
 **Production-ready Input/Output module for the SciRS2 scientific computing library (v0.1.0).** Following the [SciRS2 POLICY](../SCIRS2_POLICY.md), this module provides comprehensive functionality for reading and writing various scientific and numerical data formats with high performance, reliability, and enhanced real-time streaming capabilities through scirs2-core abstractions.
@@ -310,8 +310,6 @@ For production releases:
 ## License
 
 Licensed under either:
-- [MIT License](../LICENSE-MIT)
-- [Apache License Version 2.0](../LICENSE-APACHE)
 
 Choose the license that works best for your project.
 

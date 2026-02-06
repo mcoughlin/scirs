@@ -1,7 +1,7 @@
 # SciRS2 Core
 
 [![crates.io](https://img.shields.io/crates/v/scirs2-core.svg)](https://crates.io/crates/scirs2-core)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
 [![Documentation](https://img.shields.io/docsrs/scirs2-core)](https://docs.rs/scirs2-core)
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
 [![Version](https://img.shields.io/badge/version-0.1.0--stable-orange.svg)]()
@@ -391,9 +391,7 @@ cargo test --all-features
 
 ## ⚖️ License
 
-Dual-licensed under:
-- [MIT License](../LICENSE-MIT)
-- [Apache License Version 2.0](../LICENSE-APACHE)
+Licensed under the Apache License 2.0. See LICENSE for details.
 
 ---
 

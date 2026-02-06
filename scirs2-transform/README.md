@@ -1,7 +1,7 @@
 # SciRS2 Transform
 
 [![crates.io](https://img.shields.io/crates/v/scirs2-transform.svg)](https://crates.io/crates/scirs2-transform)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](#license)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](#license)
 [![Documentation](https://img.shields.io/docsrs/scirs2-transform)](https://docs.rs/scirs2-transform)
 [![Tests](https://img.shields.io/badge/tests-100%20passing-brightgreen.svg)](#testing)
 
@@ -320,8 +320,6 @@ cargo build --release
 
 This project is dual-licensed under either:
 
-- [MIT License](LICENSE-MIT)
-- [Apache License Version 2.0](LICENSE-APACHE)
 
 You may choose to use either license.
 

@@ -251,7 +251,7 @@ We welcome contributions! Areas where help is appreciated:
 
 ## License
 
-This project is dual-licensed under MIT and Apache 2.0 licenses. See [LICENSE](../LICENSE) for details.
+Licensed under the Apache License 2.0. See LICENSE for details.
 
 ---
 
