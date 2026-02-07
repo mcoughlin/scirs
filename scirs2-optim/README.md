@@ -13,12 +13,12 @@ scirs2-optim = "0.1.5"  # ❌ No longer available
 ### New (OptiRS)
 ```toml
 [dependencies]
-optirs = "0.1.5"  # ✅ New independent project
+optirs = "0.1.0"  # ✅ New independent project
 # Or specific modules:
-optirs-core = "0.1.5"
-optirs-gpu = { version = "0.1.5", features = ["cuda"] }
-optirs-learned = "0.1.5"
-optirs-nas = "0.1.5"
+optirs-core = "0.1.0"
+optirs-gpu = { version = "0.1.0", features = ["cuda"] }
+optirs-learned = "0.1.0"
+optirs-nas = "0.1.0"
 ```
 
 ## 📍 New Location
