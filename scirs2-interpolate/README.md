@@ -26,7 +26,7 @@ scirs2-interpolate = { version = "0.1.5", features = ["simd", "linalg"] }
 ### Feature Flags
 
 - **`simd`**: Enable SIMD acceleration (2-4x performance boost)
-- **`linalg`**: Enable advanced linear algebra operations (requires OpenBLAS)
+- **`linalg`**: Enable advanced linear algebra operations via OxiBLAS (pure Rust, no system dependencies)
 - **`gpu`**: Enable GPU acceleration for large datasets (experimental)
 
 ```bash

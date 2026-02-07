@@ -68,10 +68,6 @@
 
 #![warn(missing_docs)]
 
-// Temporarily commenting out OpenBLAS to fix build issues
-// extern crate blas;
-// extern crate openblassrc;
-
 pub mod advanced;
 pub mod algorithms;
 pub mod attributes;

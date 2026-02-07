@@ -405,7 +405,7 @@ scirs2_core::config::set_global_config(config);
 
 // Module-specific configuration
 let linalg_config = scirs2_linalg::Config::default()
-    .with_backend(scirs2_linalg::Backend::OpenBLAS)
+    .with_backend(scirs2_linalg::Backend::OxiBLAS)
     .with_threads(8);
 ```
 
