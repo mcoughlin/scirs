@@ -1,6 +1,6 @@
 [package]
 name = "scirs2-python"
-version = "0.1.3"
+version = "0.1.4"
 authors = ["COOLJAPAN OU (Team KitaSan) <contact@cooljapan.tech>"]
 edition = "2021"
 rust-version = "1.70"

@@ -56,9 +56,6 @@ rand_chacha = { workspace = true }
 num-traits = { workspace = true }
 approx = { workspace = true }
 
-# Profiling and timing
-instant = { workspace = true }
-
 # Serialization for results
 serde = { workspace = true }
 serde_json = { workspace = true }
